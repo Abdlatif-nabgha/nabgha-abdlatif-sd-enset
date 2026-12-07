@@ -1,19 +1,24 @@
+HELP.md
 target/
-!.mvn/wrapper/maven-wrapper.jar
+out/
+.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
 
+### Logs & Environment ###
+*.log
+logs/
+.env
+.env.*
+
 ### IntelliJ IDEA ###
-.idea/modules.xml
-.idea/jarRepositories.xml
-.idea/compiler.xml
-.idea/libraries/
+.idea/
 *.iws
 *.iml
 *.ipr
 
-### Eclipse ###
+### STS / Eclipse ###
 .apt_generated
 .classpath
 .factorypath
@@ -35,5 +40,8 @@ build/
 ### VS Code ###
 .vscode/
 
-### Mac OS ###
+### OS ###
 .DS_Store
+Thumbs.db
+*.swp
+*~

@@ -34,8 +34,8 @@ public class BeneficiaryQueryController {
     public CompletableFuture<List<Beneficiary>> getAllBeneficiaries() {
         return queryGateway.query(
                 new GetAllBeneficiariesQuery(),
-                ResponseTypes.multipleInstancesOf(Beneficiary.class)
-        );
+                ResponseTypes.instanceOf(Beneficiary[].class)
+        ).thenApply(beneficiaries -> beneficiaries != null ? List.of(beneficiaries) : List.of());
     }
 
     @GetMapping("/{id}")
@@ -61,8 +61,8 @@ public class BeneficiaryQueryController {
     public CompletableFuture<List<Beneficiary>> getBeneficiariesByPersonType(@PathVariable PersonType personType) {
         return queryGateway.query(
                 new GetBeneficiariesByPersonTypeQuery(personType),
-                ResponseTypes.multipleInstancesOf(Beneficiary.class)
-        );
+                ResponseTypes.instanceOf(Beneficiary[].class)
+        ).thenApply(beneficiaries -> beneficiaries != null ? List.of(beneficiaries) : List.of());
     }
 
     private ResponseEntity<Beneficiary> toResponse(Optional<Beneficiary> beneficiary) {
