@@ -10,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 import org.axonframework.queryhandling.QueryHandler;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -20,8 +19,8 @@ public class BeneficiaryQueryHandler {
     private final BeneficiaryRepository beneficiaryRepository;
 
     @QueryHandler
-    public List<Beneficiary> handle(GetAllBeneficiariesQuery query) {
-        return beneficiaryRepository.findAll();
+    public Beneficiary[] handle(GetAllBeneficiariesQuery query) {
+        return beneficiaryRepository.findAll().toArray(Beneficiary[]::new);
     }
 
     @QueryHandler
@@ -35,7 +34,7 @@ public class BeneficiaryQueryHandler {
     }
 
     @QueryHandler
-    public List<Beneficiary> handle(GetBeneficiariesByPersonTypeQuery query) {
-        return beneficiaryRepository.findByPersonType(query.personType());
+    public Beneficiary[] handle(GetBeneficiariesByPersonTypeQuery query) {
+        return beneficiaryRepository.findByPersonType(query.personType()).toArray(Beneficiary[]::new);
     }
 }
