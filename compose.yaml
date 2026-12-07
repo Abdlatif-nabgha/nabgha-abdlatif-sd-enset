@@ -1,0 +1,16 @@
+services:
+  axon-server:
+    image: axoniq/axonserver:2026.1.8
+    hostname: beneficiary-axon-server
+    ports:
+      - "127.0.0.1:8024:8024"
+      - "127.0.0.1:8124:8124"
+    environment:
+      AXONIQ_AXONSERVER_DEVMODE_ENABLED: "true"
+    volumes:
+      - axonserver-data-v2:/axonserver/data
+      - axonserver-events-v2:/axonserver/events
+
+volumes:
+  axonserver-data-v2:
+  axonserver-events-v2:
