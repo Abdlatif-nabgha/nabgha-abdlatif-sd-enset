@@ -7,6 +7,8 @@ import com.bank.beneficiaires.queries.queries.GetBeneficiariesByPersonTypeQuery;
 import com.bank.beneficiaires.queries.queries.GetBeneficiaryByIdQuery;
 import com.bank.beneficiaires.queries.queries.GetBeneficiaryByRibQuery;
 import lombok.RequiredArgsConstructor;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.axonframework.messaging.responsetypes.ResponseTypes;
 import org.axonframework.queryhandling.QueryGateway;
 import org.springframework.http.ResponseEntity;
@@ -16,16 +18,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/api/beneficiary-query")
 @RequiredArgsConstructor
+@Tag(name = "Beneficiary queries", description = "Read beneficiary data")
 public class BeneficiaryQueryController {
 
     private final QueryGateway queryGateway;
 
     @GetMapping("/all")
+    @Operation(summary = "List beneficiaries")
     public CompletableFuture<List<Beneficiary>> getAllBeneficiaries() {
         return queryGateway.query(
                 new GetAllBeneficiariesQuery(),
@@ -34,30 +39,34 @@ public class BeneficiaryQueryController {
     }
 
     @GetMapping("/{id}")
+    @Operation(summary = "Find beneficiary by ID")
     public CompletableFuture<ResponseEntity<Beneficiary>> getBeneficiaryById(@PathVariable String id) {
         return queryGateway.query(
                 new GetBeneficiaryByIdQuery(id),
-                ResponseTypes.instanceOf(Beneficiary.class)
-        ).thenApply(beneficiary -> beneficiary != null
-                ? ResponseEntity.ok(beneficiary)
-                : ResponseEntity.notFound().build());
+                ResponseTypes.optionalInstanceOf(Beneficiary.class)
+        ).thenApply(this::toResponse);
     }
 
     @GetMapping("/rib/{rib}")
+    @Operation(summary = "Find beneficiary by RIB")
     public CompletableFuture<ResponseEntity<Beneficiary>> getBeneficiaryByRib(@PathVariable String rib) {
         return queryGateway.query(
                 new GetBeneficiaryByRibQuery(rib),
-                ResponseTypes.instanceOf(Beneficiary.class)
-        ).thenApply(beneficiary -> beneficiary != null
-                ? ResponseEntity.ok(beneficiary)
-                : ResponseEntity.notFound().build());
+                ResponseTypes.optionalInstanceOf(Beneficiary.class)
+        ).thenApply(this::toResponse);
     }
 
     @GetMapping("/type/{personType}")
+    @Operation(summary = "List beneficiaries by person type")
     public CompletableFuture<List<Beneficiary>> getBeneficiariesByPersonType(@PathVariable PersonType personType) {
         return queryGateway.query(
                 new GetBeneficiariesByPersonTypeQuery(personType),
                 ResponseTypes.multipleInstancesOf(Beneficiary.class)
         );
+    }
+
+    private ResponseEntity<Beneficiary> toResponse(Optional<Beneficiary> beneficiary) {
+        return beneficiary.map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

@@ -15,6 +15,7 @@ spring:
     hibernate:
       ddl-auto: update
 axon:
-  axonserver:
-    servers: localhost:8124
-    context: default
+  serializer:
+    general: jackson
+    events: jackson
+    messages: jackson

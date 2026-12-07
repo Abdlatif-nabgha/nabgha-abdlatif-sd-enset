@@ -7,6 +7,7 @@ services:
       - "127.0.0.1:8124:8124"
     environment:
       AXONIQ_AXONSERVER_DEVMODE_ENABLED: "true"
+      AXONIQ_AXONSERVER_STANDALONE: "true"
     volumes:
       - axonserver-data-v2:/axonserver/data
       - axonserver-events-v2:/axonserver/events

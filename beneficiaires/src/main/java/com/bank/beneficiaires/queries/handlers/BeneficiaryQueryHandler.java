@@ -11,6 +11,7 @@ import org.axonframework.queryhandling.QueryHandler;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -24,13 +25,13 @@ public class BeneficiaryQueryHandler {
     }
 
     @QueryHandler
-    public Beneficiary handle(GetBeneficiaryByIdQuery query) {
-        return beneficiaryRepository.findById(query.id()).orElse(null);
+    public Optional<Beneficiary> handle(GetBeneficiaryByIdQuery query) {
+        return beneficiaryRepository.findById(query.id());
     }
 
     @QueryHandler
-    public Beneficiary handle(GetBeneficiaryByRibQuery query) {
-        return beneficiaryRepository.findFirstByRib(query.rib()).orElse(null);
+    public Optional<Beneficiary> handle(GetBeneficiaryByRibQuery query) {
+        return beneficiaryRepository.findFirstByRib(query.rib());
     }
 
     @QueryHandler
