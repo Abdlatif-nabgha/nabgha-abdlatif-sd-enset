@@ -1,3 +1,30 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: chatbot-service
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+    mcp:
+      client:
+        name: bank-chatbot-client
+        type: sync
+        request-timeout: 15s
+        toolcallback:
+          enabled: true
+        streamable-http:
+          connections:
+            beneficiary-service:
+              url: ${BENEFICIARY_MCP_URL:http://localhost:8080}
+              endpoint: /mcp
+            transfer-service:
+              url: ${TRANSFER_MCP_URL:http://localhost:8081}
+              endpoint: /mcp
+
+server:
+  port: 8082
