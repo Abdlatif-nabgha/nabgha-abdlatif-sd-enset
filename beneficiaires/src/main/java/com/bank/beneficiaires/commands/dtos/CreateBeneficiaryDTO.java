@@ -1,6 +1,11 @@
 package com.bank.beneficiaires.commands.dtos;
 
-/**
- @auther abdlatif-nabgha
-**/public record CreateBeneficiaryDTO() {
-}
+
+import com.bank.beneficiaires.commands.enums.PersonType;
+
+public record CreateBeneficiaryDTO(
+        String name,
+        String prenom,
+        String rib,
+        PersonType type
+) {}
