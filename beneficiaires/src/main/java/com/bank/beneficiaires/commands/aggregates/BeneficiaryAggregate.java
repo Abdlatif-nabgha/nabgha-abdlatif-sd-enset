@@ -13,13 +13,13 @@ import org.axonframework.spring.stereotype.Aggregate;
 @Aggregate
 @AllArgsConstructor
 @NoArgsConstructor
-public class BeneficiairyAggregate {
+public class BeneficiaryAggregate {
 
     @AggregateIdentifier
     private String beneficiaryId;
 
     @CommandHandler
-    public BeneficiairyAggregate(CreateBeneficiaryCommand command) {
+    public BeneficiaryAggregate(CreateBeneficiaryCommand command) {
         AggregateLifecycle.apply(new BeneficiaryCreatedEvent(
                 command.id(),
                 command.name(),
