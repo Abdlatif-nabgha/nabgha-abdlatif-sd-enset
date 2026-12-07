@@ -17,16 +17,16 @@ import java.util.concurrent.CompletableFuture;
 @RequiredArgsConstructor
 public class BeneficiaryController {
 
-private final CommandGateway commandGateway;
+    private final CommandGateway commandGateway;
 
-@PostMapping("/create")
-public CompletableFuture<String> createBeneficiaryCommand(@RequestBody CreateBeneficiaryDTO beneficiaryDTO) {
-    return commandGateway.send(new CreateBeneficiaryCommand(
-            UUID.randomUUID().toString(),
-            beneficiaryDTO.name(),
-            beneficiaryDTO.prenom(),
-            beneficiaryDTO.rib(),
-            beneficiaryDTO.type()
-    ));
-}
+    @PostMapping("/create")
+    public CompletableFuture<String> createBeneficiaryCommand(@RequestBody CreateBeneficiaryDTO beneficiaryDTO) {
+        return commandGateway.send(new CreateBeneficiaryCommand(
+                UUID.randomUUID().toString(),
+                beneficiaryDTO.name(),
+                beneficiaryDTO.prenom(),
+                beneficiaryDTO.rib(),
+                beneficiaryDTO.type()
+        ));
+    }
 }
